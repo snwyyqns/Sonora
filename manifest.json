@@ -1,0 +1,25 @@
+{
+  "name": "Sonora",
+  "description": "A Material 3 Expressive theme.",
+  "preview": "preview.svg",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "include": [
+    "https://snwyyqns.github.io/Sonora/theme.js"
+  ],
+  "branch": "main",
+  "authors": [
+    {
+      "name": "vanlyh",
+      "url": "https://github.com/snwyyqns"
+    }
+  ],
+  "tags": [
+    "material",
+    "dynamic",
+    "dark",
+    "rounded",
+    "m3"
+  ]
+}
