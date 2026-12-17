@@ -1253,3 +1253,94 @@ html[data-so-simplelibrary] .Root__nav-bar .main-yourLibraryX-listItem .x-entity
   fill: none;
   stroke: currentColor;
 }
+
+/* Volume follows Spotify’s native slider independently of track progress. */
+:is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar) [data-testid="progress-bar"][style*="--progress-bar-transform"] {
+  --so-at: clamp(0%, var(--progress-bar-transform), 100%);
+  position: relative !important;
+  overflow: visible !important;
+}
+:is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+  [data-testid="progress-bar"][style*="--progress-bar-transform"]
+  [data-testid="progress-bar-handle"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: absolute !important;
+  left: var(--so-at) !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  width: 4px !important;
+  height: 16px !important;
+  border-radius: 4px !important;
+  background: var(--so-accent) !important;
+  box-shadow: none !important;
+  z-index: 3;
+}
+:is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+  [data-testid="progress-bar"][style*="--progress-bar-transform"]
+  [data-testid="progress-bar-background"] {
+  overflow: visible !important;
+}
+html[data-so-volumewave]
+  :is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+  [data-testid="progress-bar"][style*="--progress-bar-transform"]
+  [data-testid="progress-bar-background"] {
+  background: transparent !important;
+}
+html[data-so-volumewave]
+  :is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+  [data-testid="progress-bar"][style*="--progress-bar-transform"]
+  :is(.x-progressBar-sliderArea, .x-progressBar-progressFillColor, .x-progressBar-fillColor) {
+  opacity: 0 !important;
+}
+html[data-so-volumewave]
+  :is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+  [data-testid="progress-bar"][style*="--progress-bar-transform"]::before,
+html[data-so-volumewave]
+  :is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+  [data-testid="progress-bar"][style*="--progress-bar-transform"]::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 8px;
+}
+html[data-so-volumewave]
+  :is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+  [data-testid="progress-bar"][style*="--progress-bar-transform"]::before {
+  left: min(100%, calc(var(--so-at) + 6px));
+  right: 0;
+  height: 3px;
+  background: var(--so-sel);
+}
+html[data-so-volumewave]
+  :is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+  [data-testid="progress-bar"][style*="--progress-bar-transform"]::after {
+  left: 0;
+  width: max(0px, calc(var(--so-at) - 6px));
+  height: 8px;
+  background: var(--so-accent);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cpath d='M-11 5 Q-5.5 10 0 5 T11 5 T22 5 T33 5' stroke='black' stroke-width='2.5' fill='none'/%3E%3C/svg%3E");
+  mask-size: 16px 8px;
+  mask-repeat: repeat-x;
+  animation: sonora-volume 1.15s linear infinite paused;
+}
+html[data-so-volumewave][data-so-playing]
+  :is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+  [data-testid="progress-bar"][style*="--progress-bar-transform"]::after {
+  animation-play-state: running;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-so-volumewave]
+    :is(.main-nowPlayingBar-volumeBar,[data-testid="volume-bar"],.volume-bar)
+    [data-testid="progress-bar"][style*="--progress-bar-transform"]::after {
+    animation: none !important;
+  }
+}
+
+
+@keyframes sonora-volume {from{mask-position:0 0}to{mask-position:-16px 0}}

@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 title Sonora - Spicetify theme
-echo Sonora 1.1 for Spotify Desktop
+echo Sonora 1.2 for Spotify Desktop
 echo This changes your active Spicetify theme and restarts Spotify.
 echo.
 where spicetify.exe >nul 2>nul

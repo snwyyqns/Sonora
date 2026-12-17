@@ -1,4 +1,4 @@
-/* Sonora 1.1 — no account tokens, external APIs or remote code. */
+/* Sonora 1.2 — no account tokens, external APIs or remote code. */
 (() => {
   "use strict";
   if (window.__sonoraActive) return;
@@ -80,6 +80,7 @@
     links: true,
     art: true,
     wave: true,
+    volumeWave: true,
     sidebarSearch: true,
     cleanHome: true,
     simpleLibrary: true,
@@ -282,6 +283,7 @@
   // One settings view shared by the Preferences page and the fallback dialog.
   const switches = [
     ["auto", "Follow album colors", "Use the playing cover. A fixed accent fills in for missing artwork."],
+    ["volumeWave", "Wavy volume bar", "Use a wave for volume and keep the narrow handle."],
     ["wave", "Wavy progress bar", "Animate the played part of the track. Motion stops while paused."],
     [
       "sidebarSearch",
@@ -308,7 +310,7 @@
   let queuePending = pref.startupQueue;
   const startupLimit = Date.now() + 15000;
   function reflectPrefs() {
-    for (const k of ["compact", "wave", "cleanHome", "simpleLibrary"]) {
+    for (const k of ["compact", "wave", "volumeWave", "cleanHome", "simpleLibrary"]) {
       root.toggleAttribute("data-so-" + k.toLowerCase(), pref[k]);
     }
   }
@@ -397,14 +399,12 @@
     return panel;
   }
   function mountSettings() {
-    const page =
-      $('[data-testid="settings-page"]') ||
-      (route() === "/preferences"
-        ? $(".Root__main-view main:has(.x-settings-row,.x-settings-section)")
+    const page = $('[data-testid="settings-page"],[data-testid="preferences-page"]') ||
+      (/^\/(preferences|settings)(\/|$)/.test(route())
+        ? $('.Root__main-view main:has(h2,[data-settings-row]),main:has([data-settings-row])')
         : null);
-    const first =
-      page?.querySelector(".x-settings-section:not(#so-settings)") ||
-      (!page && $(".Root__main-view .x-settings-section:not(#so-settings)"));
+    const first = page?.querySelector('.x-settings-section:not(#so-settings),section:not(#so-settings):has(> [data-settings-row])') ||
+      (!page && $('.Root__main-view .x-settings-section:not(#so-settings)'));
     const host = first?.parentElement || page;
     let panel = $("#so-settings");
     if (host && !host.closest("#so-settings")) {
@@ -417,7 +417,7 @@
           const heading = $("h2", page);
           const ref = heading?.closest("section:not([data-testid=settings-page])");
           if (ref && page.contains(ref) && ref !== page) ref.before(panel);
-          else if ($("h1", page)) $("h1", page).after(panel);
+          else if ($("h1", page) && $("h1", page).parentElement === page) $("h1", page).after(panel);
           else page.prepend(panel);
         }
         updateControls();
@@ -449,7 +449,7 @@
   function openSettings() {
     if ($("#so-fallback")) return;
     settingsDeadline = Date.now() + 2300;
-    if (route() !== "/preferences" && !$('[data-testid="settings-page"]')) go("/preferences");
+    if (S.Platform?.History?.push && !$("#so-settings") && route() !== "/preferences") go("/preferences");
     mountSettings();
     setTimeout(mountSettings, 2500);
   }
@@ -811,7 +811,8 @@
   function start() {
     S = window.Spicetify;
     P = S?.Player;
-    if (!P?.addEventListener || !document.body || !S?.Platform?.History) return setTimeout(start, 350);
+    if (!P?.addEventListener || !document.body) return setTimeout(start, 350);
+    root.dataset.sonoraVersion = "1.2";
     reflectPrefs();
     paint(pref.color);
     get(() => new S.Menu.Item("Sonora settings", false, openSettings).register());
@@ -848,6 +849,8 @@
       ".view-homeShortcutsGrid-shortcut",
       '[data-testid="settings-page"]',
       ".x-settings-section",
+      '[data-testid="preferences-page"]',
+      "[data-settings-row]",
       ".main-yourLibraryX-headerContent",
       '[data-testid="control-button-queue"]',
     ].join(",");

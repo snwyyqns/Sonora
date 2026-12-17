@@ -62,7 +62,8 @@ Open **Spotify → Settings → Sonora**. On Windows, press **Ctrl + P** to open
 | --- | --- |
 | Follow album colors | Matches the current cover. If there is no usable color, Sonora uses your last fixed accent. |
 | Accent color | Select a preset or the custom swatch to lock a color. Very dark accents are lightened for readability. |
-| Wavy progress bar | Switches between a moving wave and the standard straight bar. The volume slider stays straight. |
+| Wavy progress bar | Switches between a moving wave and the standard straight bar. The volume slider has its own setting. |
+| Wavy volume bar | Applies the wave and slim thumb to volume. |
 | Search from the sidebar | Hides the centered field until you open Search or press **Ctrl + L**. |
 | Hide Home filters | Removes the category strip above the banner. |
 | Simplify Your Library | Hides subtitles, filters and sorting controls. Click the sliders beside the library heading to bring them back. |
@@ -81,6 +82,9 @@ Open **Spotify → Settings → Sonora**. On Windows, press **Ctrl + P** to open
 - Home uses shortcuts, recommendations and previous tracks exposed by the desktop client. It can show **Coming up** when recommendations are unavailable. Empty rows disappear.
 
 ## Troubleshooting
+
+**Missing Sonora settings after a Marketplace update.** Remove Sonora in Marketplace and reinstall it to refresh the saved script URL. If the CDN is blocked or cached, use the manual installation above. Run `document.documentElement.dataset.sonoraVersion` in Spotify DevTools to check whether the 1.2 script started.
+
 
 **The theme is green or the Home banner is missing.** Check `spicetify config current_theme` and `spicetify config color_scheme`. They should return `Sonora` and `Iris`. Disable conflicting Marketplace themes and try the manual configuration commands above.
 

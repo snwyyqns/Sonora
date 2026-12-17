@@ -6,7 +6,7 @@
   "usercss": "user.css",
   "schemes": "color.ini",
   "include": [
-    "https://snwyyqns.github.io/Sonora/theme.js"
+    "https://cdn.jsdelivr.net/gh/snwyyqns/Sonora@main/theme.js"
   ],
   "branch": "main",
   "authors": [
